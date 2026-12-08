@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kejutan buat kamu ndutt 🎀</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #ffe0ef, #fff5fa);
+    color: #874765;
+    overflow: hidden;
+}
+
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 30px;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: 0 10px 40px #d78aab55;
+}
+
+.emoji {
+    font-size: 65px;
+    animation: bounce 1.5s infinite;
+}
+
+h1 {
+    font-size: 35px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    background: #ff72a8;
+    color: white;
+    padding: 15px 28px;
+    border-radius: 30px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+#loading {
+    display: none;
+    background: #1c1020;
+    color: white;
+}
+
+.loader {
+    width: 55px;
+    height: 55px;
+    border: 5px solid #ffffff33;
+    border-top: 5px solid pink;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 25px auto;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#scare {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 99;
+    justify-content: center;
+    align-items: center;
+}
+
+#scare img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#scare h1 {
+    position: absolute;
+    bottom: 20px;
+    color: white;
+    font-size: 45px;
+    text-shadow: 0 3px 10px black;
+}
+
+#ending {
+    display: none;
+    background: #1c1020;
+    color: white;
+}
+
+#ending .card {
+    background: #35203b;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HALAMAN AWAL -->
+
+<div id="intro" class="screen">
+    <div class="card">
+
+        <div class="emoji">🎀🐻💗</div>
+
+        <h1>Haiii nduttttt heheheh! 🌷</h1>
+
+        <p>
+            Aku punya sesuatu yang lucu buat kamu nduttt hehehhehe.
+            <br>
+            Tenang ndutt ini pasti bakalan happy banget aslii 🤭
+        </p>
+
+        <p>Siap lihat hadiah spesialnya nduttt?</p>
+
+        <button onclick="mulaiPrank()">
+            Buka Kejutan 💌
+        </button>
+
+        <p style="font-size:13px">
+            kamu bakalan happy banget nduttt, aku jamin aslii
+        </p>
+
+    </div>
+</div>
+
+
+<!-- HALAMAN LOADING -->
+
+<div id="loading" class="screen">
+    <div>
+
+        <div class="emoji">🧸💞</div>
+
+        <h1>Sebentaarrr yaaaa...</h1>
+
+        <p>
+            Sedang menyiapkan kejutan paling lucuuu
+            buat kamuu ✨
+        </p>
+
+        <div class="loader"></div>
+
+        <p>99% ... hampir selesai!</p>
+
+    </div>
+</div>
+
+
+<!-- JUMPSCARE -->
+
+<div id="scare">
+
+    <img src="foto 1.jpg" alt="Jumpscare">
+
+    <h1>AAAAAA!!! 👹</h1>
+
+</div>
+
+
+<!-- HALAMAN AKHIR -->
+
+<div id="ending" class="screen">
+    <div class="card">
+
+        <div class="emoji">😭🤣</div>
+
+        <h1>HAHAHAHA KENAAAA PRENGGGGGG!</h1>
+
+        <p>
+            Maaffff yaaa jangannn marahhh yaa ndutt  😭💗
+            <br>
+            Cuma bercanda kok wkwkwk, aku sendiri yang buat aja ikut kaget anjy asli.
+        </p>
+
+        <button onclick="location.reload()">
+           Mau ulangin lagi gaa ndutt? 🔁
+        </button>
+
+    </div>
+</div>
+
+
+<!-- LAGU CUTE -->
+
+<audio id="cuteSong"
+       src="supernatural.mp3"
+       preload="auto"
+       loop>
+</audio>
+
+
+<!-- SUARA JUMPSCARE -->
+
+<audio id="scream"
+       src="jumpscaresound-.mp3"
+       preload="auto">
+</audio>
+
+
+<script>
+
+function mulaiPrank() {
+
+    const intro = document.getElementById("intro");
+    const loading = document.getElementById("loading");
+    const scare = document.getElementById("scare");
+    const ending = document.getElementById("ending");
+
+    const cuteSong = document.getElementById("cuteSong");
+    const scream = document.getElementById("scream");
+
+    // Sembunyikan halaman awal
+    intro.style.display = "none";
+
+    // Tampilkan loading
+    loading.style.display = "flex";
+
+    // Putar lagu cute
+    cuteSong.volume = 0.75;
+    cuteSong.currentTime = 0;
+
+    cuteSong.play().catch(error => {
+        console.log("Audio cute belum tersedia", error);
+    });
+
+    // Tunggu 5 detik
+    setTimeout(() => {
+
+        // Hentikan lagu cute
+        cuteSong.pause();
+        cuteSong.currentTime = 0;
+
+        // Sembunyikan loading
+        loading.style.display = "none";
+
+        // Tampilkan jumpscare
+        scare.style.display = "flex";
+
+        // Putar suara teriakan
+        scream.volume = 1;
+        scream.currentTime = 0;
+
+        scream.play().catch(error => {
+            console.log("Audio jumpscare belum tersedia", error);
+        });
+
+        // Setelah 4,5 detik
+        setTimeout(() => {
+
+            scream.pause();
+
+            scare.style.display = "none";
+
+            ending.style.display = "flex";
+
+        }, 4500);
+
+    }, 5000);
+
+}
+
+</script>
+
+</body>
+</html>
